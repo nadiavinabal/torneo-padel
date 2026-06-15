@@ -21,13 +21,7 @@ export class AuthController {
   googleCallback(@Req() req: any, @Res() res: Response) {
     const token = this.authService.login(req.user);
     const frontendUrl = this.configService.get('FRONTEND_URL');
-    res.cookie('access_token', token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-    res.redirect(`${frontendUrl}/torneos`);
+    res.redirect(`${frontendUrl}/torneos?token=${token}`);
   }
 
   @Get('me')
