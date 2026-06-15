@@ -26,7 +26,10 @@ export class MatchesService {
     if (!match) throw new NotFoundException('Match not found');
 
     const round = await this.roundsRepo.findOne({ where: { id: match.roundId } });
+    if (!round) throw new NotFoundException('Round not found');
+
     const tournament = await this.tournamentsRepo.findOne({ where: { id: round.tournamentId } });
+    if (!tournament) throw new NotFoundException('Tournament not found');
 
     if (tournament.createdById !== userId) {
       throw new ForbiddenException('Solo el creador del torneo puede cargar resultados');
