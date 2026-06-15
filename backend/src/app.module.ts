@@ -27,7 +27,7 @@ import { Match } from './matches/match.entity';
         password: config.get('DB_PASSWORD', 'postgres'),
         database: config.get('DB_NAME', 'padel_torneos'),
         entities: [User, Tournament, TournamentPlayer, Round, Match],
-        synchronize: config.get('NODE_ENV') !== 'production',
+        synchronize: true,
       }),
     }),
     AuthModule,
